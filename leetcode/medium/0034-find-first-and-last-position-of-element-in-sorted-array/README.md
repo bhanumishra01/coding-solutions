@@ -12,6 +12,8 @@ You must write an algorithm with `O(log n)` runtime complexity.
 
  
 
+Original
+Python3
  **Example 1:** 
 
 ```
@@ -48,47 +50,43 @@ Output: [-1,-1]
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 20.6 MB (beats 29.14%)  
-**Submitted:** 2026-10-31T18:02:20.285Z  
+**Runtime:** 0 ms  
+**Memory:** 19.2 MB  
+**Submitted:** 2026-12-07T10:46:58.377Z  
 
 ```py
 class Solution:
-    def searchRange(self, nums, target):
-        first = -1
-        last = -1
-
-        left = 0
-        right = len(nums) - 1
-
-        # Find first occurrence
-        while left <= right:
-            mid = (left + right) // 2
-
-            if nums[mid] == target:
-                first = mid
-                right = mid - 1
-            elif nums[mid] < target:
-                left = mid + 1
-            else:
-                right = mid - 1
-
-        left = 0
-        right = len(nums) - 1
-
-        # Find last occurrence
-        while left <= right:
-            mid = (left + right) // 2
-
-            if nums[mid] == target:
-                last = mid
-                left = mid + 1
-            elif nums[mid] < target:
-                left = mid + 1
-            else:
-                right = mid - 1
-
-        return [first, last]
+    def searchRange(self, nums: list[int], target: int) -> list[int]:
+        def findfirst():
+            low=0
+            high=len(nums)-1
+            first=-1
+            while low<=high:
+                mid=(low+high)//2
+                if nums[mid]==target:
+                    first= mid
+                    high=mid-1
+                elif nums[mid]<target:
+                    low=mid+1
+                else:
+                    high=mid-1
+            return first
+        def findlast():
+            low=0
+            high=len(nums)-1
+            last=-1
+            while low<=high:
+                mid=(low+high)//2
+                if nums[mid]==target:
+                    last=mid
+                    low=mid+1
+                elif nums[mid]<target:
+                    low=mid+1
+                else:
+                    high=mid-1
+            return last
+        return[findfirst(),findlast()]
+        
         
 ```
 
