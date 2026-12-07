@@ -50,9 +50,9 @@ Output: [-1,-1]
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms  
-**Memory:** 19.2 MB  
-**Submitted:** 2026-12-07T10:46:58.377Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 20.5 MB (beats 77.65%)  
+**Submitted:** 2026-12-07T10:48:34.470Z  
 
 ```py
 class Solution:
